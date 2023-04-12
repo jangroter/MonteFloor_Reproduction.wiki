@@ -21,7 +21,12 @@ The output, in short, is an implementation capable of polygonizing the Mask R-CN
 
 
 # Difficulties Encountered in Code
-Naturally, the reproducibility project encountered difficulties when attempting to run the MonteFloor code. Firstly, some versions of the packages used were deprecated or old, thus had to be obtained specifically for this project, which was a major concern for some of the steps. Secondly, the 
+Naturally, the group encountered several (inevitable0 difficulties when attempting to run the MonteFloor code. Firstly, some versions of the packages used were deprecated or old, thus had to be obtained specifically for this project, which was a major concern for some of the steps. Secondly, the datasets were not easily available on GitHub, as was the case for some of the code. This was given on request by the project authors, thus was again a minor hurdle. [need to add more to this one]
+Issues and difficulties specific to the blocks reproduced will now be discussed.
+
+## Difficulties with Mask R-CNN
+Mask R-CNN is a state-of-the art model for instance segmentation in images. Thus, it is used in MonteFloor (and several other floor plan reconstruction projects) as a pre-processing step for the input data.
+The first difficulty arises whern attempting to 
 
 
 

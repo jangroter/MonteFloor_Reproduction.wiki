@@ -7,3 +7,7 @@ In recent months, Machine Learning has received a surge in interest. Research ou
 # Montefloor
 MonteFloor [ref], as mentioned, is a floor plan reconstruction algorithm. 3D point clouds are used as an input, from which density maps are derived. These are then segmented into room masks by Mask R-CNN [ref], polygonised minimally (using the Ramer-Douglas-Peucker algorithm) to generate room proposals, the optimum of which is found using a Monte Carlo Tree Search algorithm.
 
+# Reproduction Project Scope and Method`
+
+
+

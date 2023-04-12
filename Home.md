@@ -7,7 +7,21 @@ In recent months, Machine Learning has received a surge in interest. Research ou
 # Montefloor
 MonteFloor [ref], as mentioned, is a floor plan reconstruction algorithm. 3D point clouds are used as an input, from which density maps are derived. These are then segmented into room masks by Mask R-CNN [ref], polygonised minimally (using the Ramer-Douglas-Peucker algorithm) to generate room proposals, the optimum of which is found using a Monte Carlo Tree Search algorithm.
 
-# Reproduction Project Scope and Method`
+# Reproduction Project Scope and Method
+This project is done by a group of 4 for the TU Delft Deep Learning course. The scope of the project, at the beginning, was phrased as:
+1. Reproduce as much of the code as feasible
+2. Test generalizability to other datasets
+3. Draw conclusions and insights on the method, as well as reproducibility projects in general
+
+# Group Work Methodology and Results
+The group of 4 was split on different blocks of the process.
+The output, in short, is an implementation capable of polygonizing the Mask R-CNN output. While the MCTS was not implemented due to time constraints, the main outputs were that:
+1. Mask R-CNN can indeed be trained on the data supplied by the MonteFloor creators, and performs well on the supplied data
+2. Using a general standard Python libraries
+
+
+# Difficulties Encountered in Code
+Naturally, the reproducibility project encountered difficulties when attempting to run the MonteFloor code. Firstly, some versions of the packages used were deprecated or old, thus had to be obtained specifically for this project, which was a major concern for some of the steps. Secondly, the 
 
 
 

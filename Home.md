@@ -26,7 +26,13 @@ Issues and difficulties specific to the blocks reproduced will now be discussed.
 
 ## Difficulties with Mask R-CNN
 Mask R-CNN is a state-of-the art model for instance segmentation in images. Thus, it is used in MonteFloor (and several other floor plan reconstruction projects) as a pre-processing step for the input data.
-The first difficulty arises whern attempting to 
+The first difficulty arises when attempting to train the model. The issue is with obtaining the dataset, for which intervention from the project authors was needed. 
+[needs more in this section]
+
+## Difficulties with Polygnization
+Polygonization itself is simple to do with a clear output. However, it was quickly seen that there existed no set of optimal parameters (or method) with which to perform it. First, the segmented output from Mask R-CNN is not perfectly rectangular nor uniform in value across the image - for this reason, setting a lower bound for what is considered 'floor' becomes difficult. Next, the Ramer-Douglas-Peucker algorithm is used to simplify the resulting polygon - that is, reduce the number of vertices. This process relies on an `epsilon` value, which also needed to be tuned for. This again was dependent on the original polygon and Mask R-CNN output, for which reason it was difficult to set.
+
+
 
 
 

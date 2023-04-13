@@ -19,6 +19,12 @@ The output, in short, is an implementation capable of polygonizing the Mask R-CN
 1. Mask R-CNN can indeed be trained on the data supplied by the MonteFloor creators, and performs well on the supplied data
 2. Using a general standard Python libraries
 
+## Training Settings for Mask R-CNN
+The settings used for training Mask R-CNN were as follows:
+[needs something here]
+
+## Input 
+
 
 # Difficulties Encountered in Code
 Naturally, the group encountered several (inevitable0 difficulties when attempting to run the MonteFloor code. Firstly, some versions of the packages used were deprecated or old, thus had to be obtained specifically for this project, which was a major concern for some of the steps. Secondly, the datasets were not easily available on GitHub, as was the case for some of the code. This was given on request by the project authors, thus was again a minor hurdle. [need to add more to this one]
@@ -30,7 +36,27 @@ The first difficulty arises when attempting to train the model. The issue is wit
 [needs more in this section]
 
 ## Difficulties with Polygnization
-Polygonization itself is simple to do with a clear output. However, it was quickly seen that there existed no set of optimal parameters (or method) with which to perform it. First, the segmented output from Mask R-CNN is not perfectly rectangular nor uniform in value across the image - for this reason, setting a lower bound for what is considered 'floor' becomes difficult. Next, the Ramer-Douglas-Peucker algorithm is used to simplify the resulting polygon - that is, reduce the number of vertices. This process relies on an `epsilon` value, which also needed to be tuned for. This again was dependent on the original polygon and Mask R-CNN output, for which reason it was difficult to set.
+Polygonization itself is simple to do with a clear output. However, it was quickly seen that there existed no set of optimal parameters (or method) with which to perform it. First, the segmented output from Mask R-CNN is not perfectly rectangular nor uniform in value across the image - for this reason, setting a lower bound for what is considered 'floor' becomes difficult. Next, the Ramer-Douglas-Peucker algorithm is used to simplify the resulting polygon - that is, reduce the number of vertices. This process relies on an `epsilon` value, which also needed to be tuned for. This again was dependent on the original polygon and Mask R-CNN output, for which reason it was difficult to set. 
+
+# Results of Reproduction
+As mentioned, the extent of the reproduction is limited to the Mask R-CNN retraining for room segmentation, and the polygonization of resulting segments.
+Now, it is worth looking at an example of how the input-to-output chain looks.
+An example from the input database looks as follows:
+[insert 3D point cloud]
+The resulting density map for this is given as:
+[density map]
+The density map is computed by taking the number of points in the vertical plane as the value at a given point on the 2D floor plan plane. This resulting data can now be segmented into rooms.
+
+This is fed into Mask R-CNN, which gives [n] rooms in total, and the segmentation looks as follows:
+[segmented image from mask r-cnn]
+It is important to get a closer look at the output of this model, which is seen in Figure n:
+[zoomed in masks]
+
+These masks seen above do not yet give the precise geometry of the expected rooms, since they are groups of points. 
+These are scalar values, and need to be binarized first to be either room or not room, for further polygonization. This is done by simply setting all points with values above 0.5 to 1, and only using these.
+The following step is to take this binary mask and first finds contours using OpenCV's <cv2.FindContours> function.
+
+
 
 
 

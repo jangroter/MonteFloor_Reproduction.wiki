@@ -54,7 +54,12 @@ It is important to get a closer look at the output of this model, which is seen 
 
 These masks seen above do not yet give the precise geometry of the expected rooms, since they are groups of points. 
 These are scalar values, and need to be binarized first to be either room or not room, for further polygonization. This is done by simply setting all points with values above 0.5 to 1, and only using these.
-The following step is to take this binary mask and first finds contours using OpenCV's <cv2.FindContours> function.
+The following step is to take this binary mask and first finds contours using OpenCV's `cv2.FindContours` function. The maximum value of these contours is then taken as the boundary of the room, which is then just a set of tuples that describes the room's geometry. Finally, the contours can be simplified using the Ramer-Douglas-Peucker (RDP) algorithm [cite], to reduce the number of points. The resulting output is seen as follows:
+[polygonized room]
+and compared to the RDP result
+[polygonized with RDP]
+
+
 
 
 

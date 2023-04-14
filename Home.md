@@ -26,7 +26,7 @@ This project is done by a group of 4 for the TU Delft Deep Learning course. The 
 The group of 4 was split on different blocks of the process.
 The output, in short, is an implementation capable of polygonizing the Mask R-CNN output. While the MCTS was not implemented due to time constraints, the main outputs were that:
 1. Mask R-CNN can indeed be trained on the data supplied by the MonteFloor creators, and performs well on the supplied data
-2. Using a general standard Python libraries
+2. Using accessible Python libraries
 
 ## Training Settings for Mask R-CNN
 The settings used for training Mask R-CNN were as follows:

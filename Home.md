@@ -33,7 +33,7 @@ The settings used for training Mask R-CNN were as follows:
 [needs something here]
 
 ## Input 
-
+[Need more text about the input for trained Mask R-CNN]
 
 
 # Difficulties Encountered in Code

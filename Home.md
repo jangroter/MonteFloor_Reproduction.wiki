@@ -34,6 +34,19 @@ The settings used for training Mask R-CNN were as follows:
 
 ## Input 
 
+## Results
+Let us loot at an example output of this reproducibility project. Taking the density map seen below in Figure [x], the corresponding output of the trained Mask R-CNN is seen to its right.
+
+***
+![room1andmask](https://user-images.githubusercontent.com/36501119/232065610-cb7c4c76-62e4-4740-ae31-8aa4af296f04.png)
+***
+
+The polygonized result is seen in ...
+
+***
+![room_poly](https://user-images.githubusercontent.com/36501119/232068572-33faaebc-5dd5-4106-9575-c2224c0af1e4.png)
+***
+
 
 # Difficulties Encountered in Code
 Naturally, the group encountered several (inevitable0 difficulties when attempting to run the MonteFloor code. Firstly, some versions of the packages used were deprecated or old, thus had to be obtained specifically for this project, which was a major concern for some of the steps. Secondly, the datasets were not easily available on GitHub, as was the case for some of the code. This was given on request by the project authors, thus was again a minor hurdle. [need to add more to this one]

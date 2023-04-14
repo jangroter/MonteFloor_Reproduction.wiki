@@ -34,18 +34,6 @@ The settings used for training Mask R-CNN were as follows:
 
 ## Input 
 
-## Results
-Let us loot at an example output of this reproducibility project. Taking the density map seen below in Figure [x], the corresponding output of the trained Mask R-CNN is seen to its right.
-
-***
-![room1andmask](https://user-images.githubusercontent.com/36501119/232065610-cb7c4c76-62e4-4740-ae31-8aa4af296f04.png)
-***
-
-The polygonized result is seen in ...
-
-***
-![room_poly](https://user-images.githubusercontent.com/36501119/232068572-33faaebc-5dd5-4106-9575-c2224c0af1e4.png)
-***
 
 
 # Difficulties Encountered in Code
@@ -65,9 +53,18 @@ As mentioned, the extent of the reproduction is limited to the Mask R-CNN retrai
 Now, it is worth looking at an example of how the input-to-output chain looks.
 An example from the input database looks as follows:
 [insert 3D point cloud]
-The resulting density map for this is given as:
-[density map]
-The density map is computed by taking the number of points in the vertical plane as the value at a given point on the 2D floor plan plane. This resulting data can now be segmented into rooms.
+Let us loot at an example output of this reproducibility project. Taking the density map seen below in Figure [x], the corresponding output of the trained Mask R-CNN is seen to its right.
+
+***
+![room1andmask](https://user-images.githubusercontent.com/36501119/232065610-cb7c4c76-62e4-4740-ae31-8aa4af296f04.png)
+***
+
+The polygonized result is seen in ...
+
+***
+![room_poly](https://user-images.githubusercontent.com/36501119/232068572-33faaebc-5dd5-4106-9575-c2224c0af1e4.png)
+***
+
 
 This is fed into Mask R-CNN, which gives [n] rooms in total, and the segmentation looks as follows:
 [segmented image from mask r-cnn]

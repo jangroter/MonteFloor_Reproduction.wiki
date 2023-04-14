@@ -9,7 +9,7 @@ In recent months, the field Machine Learning has received a surge in interest. R
 
 ***
 ![image](https://user-images.githubusercontent.com/36501119/232041715-3389cad5-1b75-42c0-821d-0a9cc0b4bc08.png)
-                   Figure 1: MonteFloor methodology visualized [report link](https://arxiv.org/abs/2103.11161)
+                   _Figure 1: MonteFloor methodology visualized [report link](https://arxiv.org/abs/2103.11161)_
 ***
 One of the reasons for this project's selection is its interesting input data format (3D point clouds) which is a common output for applications such as drone swarms, which could be used to find the internal structure of a given building. Another feature of interest was the lack of finding room corners, and instead using segmentation and polygonization - this seemed to show promise in terms of generalizability to other applications (such as external building shape) because then the approach is agnostic to what kind of structure it is polygonizing.
 
@@ -72,9 +72,11 @@ The approach used up to the Monte Carlo Tree Search step is robust, and trained 
 ## Generalizability for non-empty isometric view rooms
 The approach has difficulty generalizing for non-empty rooms that are not viewed directly from above. For example, take the following image:
 ![house](https://user-images.githubusercontent.com/36501119/232055922-31036115-0902-49a8-b7c3-d9d4292cce10.png)
-As can be seen, the room is not empty, and is presented at an angle
+As can be seen, the room is not empty, and is presented at an angle.
 Mask R-CNN's output (pictured right) also shows a large density increase where objects are present. Finally, the polygonzed input is seen in []
+***
 ![house_poly](https://user-images.githubusercontent.com/36501119/232057952-9f32bdde-5be0-463b-85df-3ddc37027254.png)
+***
 This is a suboptimal result - the polygonized room segments are completely wrong, and cannot be salvaged by varying polygonization settings. 
 Understandably, this occurs because Mask R-CNN was trained on empty room density maps, and this is already a flattened image. If a proper 3D map were provided, then the issue would be mitigated. In addition, such items can be filtered if the _connected points in the vertical direction do not exceed a certain height_.
 

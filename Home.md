@@ -10,6 +10,7 @@ MonteFloor [https://arxiv.org/abs/2103.11161], as mentioned, is a floor plan rec
 ***
 
 ![image](https://user-images.githubusercontent.com/36501119/232041715-3389cad5-1b75-42c0-821d-0a9cc0b4bc08.png)
+Figure 1: MonteFloor methodology visualized [https://arxiv.org/abs/2103.11161]
 ***
 
 

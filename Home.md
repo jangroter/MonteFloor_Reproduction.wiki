@@ -69,14 +69,11 @@ and compared to the RDP result
 # Limitations and weaknesses
 The approach used up to the Monte Carlo Tree Search step is robust, and trained correctly, the combination of polygonization and Mask R-CNN and polygonization of room boundaries yields promising results. The approach, like any other, presents weaknesses, which shall be discussed below.
 
-## Generalizability for non-empty rooms 
-The approach has difficulty generalizing for non-empty rooms. For example, take the following image:
-[house.jpg]
-As can be seen, the garage area contains a vehicle, which then has a large influence on the density map
-[dmap]
-Mask R-CNN's output is as follows:
-[mask]
-which also shows a large density increase where objects are present. Finally, the polygonzed input is seen in []
+## Generalizability for non-empty isometric view rooms
+The approach has difficulty generalizing for non-empty rooms that are not viewed directly from above. For example, take the following image:
+![house](https://user-images.githubusercontent.com/36501119/232055922-31036115-0902-49a8-b7c3-d9d4292cce10.png)
+As can be seen, the room is not empty, and is presented at an angle
+Mask R-CNN's output (pictured right) also shows a large density increase where objects are present. Finally, the polygonzed input is seen in []
 [poly house]
 This is a suboptimal result - the polygonized room segments are completely wrong, and cannot be salvaged by varying polygonization settings. 
 Understandably, this occurs because Mask R-CNN was trained on empty room density maps, and this is already a flattened image. If a proper 3D map were provided, then the issue would be mitigated. In addition, such items can be filtered if the _connected points in the vertical direction do not exceed a certain height_.

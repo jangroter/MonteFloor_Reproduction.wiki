@@ -71,7 +71,11 @@ The approach used up to the Monte Carlo Tree Search step is robust, and trained 
 
 ## Generalizability for non-empty isometric view rooms
 The approach has difficulty generalizing for non-empty rooms that are not viewed directly from above. For example, take the following image:
+
+***
 ![house](https://user-images.githubusercontent.com/36501119/232055922-31036115-0902-49a8-b7c3-d9d4292cce10.png)
+***
+
 As can be seen, the room is not empty, and is presented at an angle.
 Mask R-CNN's output (pictured right) also shows a large density increase where objects are present. Finally, the polygonzed input is seen in []
 

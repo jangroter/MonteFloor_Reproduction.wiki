@@ -4,7 +4,7 @@ Welcome to the MonteFloor_Reproduction wiki!
 This wiki/blogpost will cover why the reproduction project was done, how the reproducibility was achieved, and will cover some important outputs and insights.
 
 # Introduction
-In recent months, the field Machine Learning has received a surge in interest. Research output within this field is only growing, and while this is a net positive, several concerning trends are also coming about as a result of this rapid growth and development [Z. C. Lipton et al., Troubling Trends in Machine Learning Scholarship]. To ensure that ML research is both transparent and reproducible, good practices need to be followed, one of which is reproducibility of results. This blogpost will cover **MonteFloor**, a state-of-the art floor plan reconstruction project, and show how some of its results were reproduced by breaking the project down into simpler blocks.
+The Machine Learning field is seeing an explosion in interest. Research output within this field is only growing, and while this is a net positive, several concerning trends are also coming about as a result of this rapid growth and development [Z. C. Lipton et al., Troubling Trends in Machine Learning Scholarship]. To ensure that ML research is both transparent and reproducible, good practices need to be followed, one of which is reproducibility of results. This blogpost will cover **MonteFloor**, a state-of-the art floor plan reconstruction project, and show how some of its results were reproduced by breaking the project down into simpler blocks.
 
 # Montefloor
 [MonteFloor](https://arxiv.org/abs/2103.11161), as mentioned, is a floor plan reconstruction algorithm. 3D point clouds are used as an input, from which density maps are derived. These are then segmented into room masks by Mask R-CNN [ref], polygonised minimally (using the Ramer-Douglas-Peucker algorithm) to generate room proposals, the optimum of which is found using a Monte Carlo Tree Search algorithm.
@@ -78,6 +78,10 @@ The following step is to take this binary mask and first finds contours using Op
 and compared to the RDP result
 [polygonized with RDP]
 
+# Generalizability to other datasets
+Now, it is important to investigate to what extent this model will generalize to other datasets.
+However, these have not yet been received by the group.
+
 # Limitations and weaknesses
 The approach used up to the Monte Carlo Tree Search step is robust, and trained correctly, the combination of polygonization and Mask R-CNN and polygonization of room boundaries yields promising results. The approach, like any other, presents weaknesses, which shall be discussed below.
 
@@ -98,4 +102,7 @@ Mask R-CNN's output (pictured right) also shows a large density increase where o
 This is a suboptimal result - the polygonized room segments are completely wrong, and cannot be salvaged by varying polygonization settings. 
 Understandably, this occurs because Mask R-CNN was trained on empty room density maps, and this is already a flattened image. If a proper 3D map were provided, then the issue would be mitigated. In addition, such items can be filtered if the _connected points in the vertical direction do not exceed a certain height_.
 
+
+# Conclusion and Recommendations
+[Sasha to finish this on Saturday]
 

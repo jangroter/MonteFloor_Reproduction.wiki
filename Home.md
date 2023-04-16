@@ -11,7 +11,7 @@ The Machine Learning field is seeing an explosion in interest. Research output w
 
 ***
 ![image](https://user-images.githubusercontent.com/36501119/232041715-3389cad5-1b75-42c0-821d-0a9cc0b4bc08.png)
-                   _Figure 1: MonteFloor methodology visualized [report link](https://arxiv.org/abs/2103.11161)_
+                   _Figure 1: MonteFloor methodology visualized [link to paper](https://arxiv.org/abs/2103.11161)_
 ***
 One of the reasons for this project's selection is its interesting input data format (3D point clouds) which is a common output for applications such as drone swarms, which could be used to find the internal structure of a given building. Another feature of interest was the lack of finding room corners, and instead using segmentation and polygonization - this seemed to show promise in terms of generalizability to other applications (such as external building shape) because then the approach is agnostic to what kind of structure it is polygonizing.
 

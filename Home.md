@@ -104,5 +104,10 @@ Understandably, this occurs because Mask R-CNN was trained on empty room density
 
 
 # Conclusion and Recommendations
-[Sasha to finish this on Saturday]
+This reproducibility project highlights several challenges within the Machine Learning domain. Firstly, achieving reproducibility is not as straightforward as it seems, both from the perspective of the original author and from the perspective of those trying to obtain the same results. The author must make the code available, but datasets used are often not as easily accessible and thus make it difficult to make approaches sharable without restrictions and hurdles. 
+From the perspective of the people doing the reproduction of results, this makes it equally difficult. 
+
+Another conclusion to be made is that generalizability is difficult to obtain with any ML project. While the early stages of this algorithm work well for the types of data it was trained on, the overall issue is that it falls apart when more 'difficult' data is presented (as seen in the limitations section). 
+
+The recommendations are therefore twofold - the domain of Machine Learning and AI needs continued development to achieve higher generalizability - in the case of Montefloor, the foundation is very strong and continues to be improved upon in terms of this metric. The second recommendation is to keep data and code accessible for future researchers: while the group is aware that certain data needs to be closed for commercial purposes, research needs to remain open so that comparisons can be made easily, checks can be performed quickly and progress continues in the right direction.
 

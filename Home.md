@@ -105,7 +105,7 @@ Understandably, this occurs because Mask R-CNN was trained on empty room density
 
 # Conclusion and Recommendations
 This reproducibility project highlights several challenges within the Machine Learning domain. Firstly, achieving reproducibility is not as straightforward as it seems, both from the perspective of the original author and from the perspective of those trying to obtain the same results. The author must make the code available, but datasets used are often not as easily accessible and thus make it difficult to make approaches sharable without restrictions and hurdles. 
-From the perspective of the people doing the reproduction of results, this makes it equally difficult. 
+From the perspective of the people doing the reproduction of results, this makes it equally difficult, since they need to work around parts of the model that may not be immediately accessible, particularly when there are time constraints. 
 
 Another conclusion to be made is that generalizability is difficult to obtain with any ML project. While the early stages of this algorithm work well for the types of data it was trained on, the overall issue is that it falls apart when more 'difficult' data is presented (as seen in the limitations section). 
 

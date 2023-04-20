@@ -35,19 +35,6 @@ The settings used for training Mask R-CNN were as follows:
 ## Input 
 [Need more text about the input for trained Mask R-CNN]
 
-
-# Difficulties Encountered in Code
-Naturally, the group encountered several (inevitable0 difficulties when attempting to run the MonteFloor code. Firstly, some versions of the packages used were deprecated or old, thus had to be obtained specifically for this project, which was a major concern for some of the steps. Secondly, the datasets were not easily available on GitHub, as was the case for some of the code. This was given on request by the project authors, thus was again a minor hurdle. [need to add more to this one]
-Issues and difficulties specific to the blocks reproduced will now be discussed.
-
-## Difficulties with Mask R-CNN
-Mask R-CNN is a state-of-the art model for instance segmentation in images. Thus, it is used in MonteFloor (and several other floor plan reconstruction projects) as a pre-processing step for the input data.
-The first difficulty arises when attempting to train the model. The issue is with obtaining the dataset, for which intervention from the project authors was needed. 
-[needs more in this section]
-
-## Difficulties with Polygnization
-Polygonization itself is simple to do with a clear output. However, it was quickly seen that there existed no set of optimal parameters (or method) with which to perform it. First, the segmented output from Mask R-CNN is not perfectly rectangular nor uniform in value across the image - for this reason, setting a lower bound for what is considered 'floor' becomes difficult. Next, the Ramer-Douglas-Peucker algorithm is used to simplify the resulting polygon - that is, reduce the number of vertices. This process relies on an `epsilon` value, which also needed to be tuned for. This again was dependent on the original polygon and Mask R-CNN output, for which reason it was difficult to set. 
-
 # Results of Reproduction
 As mentioned, the extent of the reproduction is limited to the Mask R-CNN retraining for room segmentation, and the polygonization of resulting segments.
 Now, it is worth looking at an example of how the input-to-output chain looks.
@@ -102,8 +89,22 @@ Mask R-CNN's output (pictured right) also shows a large density increase where o
 This is a suboptimal result - the polygonized room segments are completely wrong, and cannot be salvaged by varying polygonization settings. 
 Understandably, this occurs because Mask R-CNN was trained on empty room density maps, and this is already a flattened image. If a proper 3D map were provided, then the issue would be mitigated. In addition, such items can be filtered if the _connected points in the vertical direction do not exceed a certain height_.
 
+# Difficulties experienced during the reproduction of Montefloor
+During the reproduction several challenges have been encountered at every separate step when attempting to reproduce or run parts of the original  MonteFloor code. 
 
-# Conclusion and Recommendations
+Firstly, some versions of the packages used were deprecated or old, thus had to be obtained specifically for this project, which was a major concern for some of the steps. Secondly, the datasets were not easily available on GitHub, as was the case for some of the code. This was given on request by the project authors, thus was again a minor hurdle. [need to add more to this one]
+Issues and difficulties specific to the blocks reproduced will now be discussed.
+
+## Difficulties with Mask R-CNN
+Mask R-CNN is a state-of-the art model for instance segmentation in images. Thus, it is used in MonteFloor (and several other floor plan reconstruction projects) as a pre-processing step for the input data.
+The first difficulty arises when attempting to train the model. The issue is with obtaining the dataset, for which intervention from the project authors was needed. 
+[needs more in this section]
+
+## Difficulties with Polygnization
+Polygonization itself is simple to do with a clear output. However, it was quickly seen that there existed no set of optimal parameters (or method) with which to perform it. First, the segmented output from Mask R-CNN is not perfectly rectangular nor uniform in value across the image - for this reason, setting a lower bound for what is considered 'floor' becomes difficult. Next, the Ramer-Douglas-Peucker algorithm is used to simplify the resulting polygon - that is, reduce the number of vertices. This process relies on an `epsilon` value, which also needed to be tuned for. This again was dependent on the original polygon and Mask R-CNN output, for which reason it was difficult to set. 
+
+
+# Insights, Conclusion and Recommendations
 This reproducibility project highlights several challenges within the Machine Learning domain. Firstly, achieving reproducibility is not as straightforward as it seems, both from the perspective of the original author and from the perspective of those trying to obtain the same results. The author must make the code available, but datasets used are often not as easily accessible and thus make it difficult to make approaches sharable without restrictions and hurdles. 
 From the perspective of the people doing the reproduction of results, this makes it equally difficult, since they need to work around parts of the model that may not be immediately accessible, particularly when there are time constraints. 
 

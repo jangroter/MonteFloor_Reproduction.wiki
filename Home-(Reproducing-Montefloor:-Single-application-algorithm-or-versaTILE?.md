@@ -35,9 +35,59 @@ The output, in short, is an implementation capable of polygonizing the Mask R-CN
 1. Mask R-CNN can indeed be trained on the data supplied by the MonteFloor creators, and performs well on the supplied data
 2. Using accessible Python libraries
 
-## Training Settings for Mask R-CNN
-The settings used for training Mask R-CNN were as follows:
-[needs something here]
+## Training of the Mask R-CNN network
+To train the Mask R-CNN network the openly available implementation of Mask R-CNN of pytorch is used. This model is loaded in train mode using the following code:
+
+```python
+import torch
+import torchvision.models.detection as models
+
+model = models.maskrcnn_resnet50_fpn()
+device = torch.device('cuda') if torch.cuda.is_available() else torch.device('cpu')
+
+model.to(device)
+optimizer = torch.optim.AdamW(params=model.parameters(), lr=1e-5)
+model.train()
+```
+To train the model it requires an input image (which can be any size) and a corresponding target. This target is a 3-tuple consisting of the corresponding mask, bounding-box and class. The original dataset of MonteFloor (obtained from the [HEAT repository](https://github.com/woodfrog/heat)) contains the rooms as a class vector with different integers for the pixels corresponding to a specific room. Therefore some functionality is added to the dataset class to generate binary masks, bounding-boxes and classes for the target values. The masks are generated using:
+
+```python
+    def get_masks(self, sample):
+        num_masks = int(np.max(sample['room_map']))
+        mask_map = torch.tensor(sample['room_map'])
+
+        # Create a one-hot encoding of the mask_map
+        one_hot_map = torch.nn.functional.one_hot(mask_map.long(), num_classes=num_masks+1)
+
+        # Convert one-hot map to binary masks
+        binary_masks = one_hot_map.permute(2, 0, 1).to(torch.uint8)
+
+        return binary_masks[1:]
+```
+This code looks at the maximum number observed in the vector map to determine the total number of rooms in the image. Then it converts the map to a one-hot encoded map and finally returns all binary maps except the first one (which contains a mask for all pixels that don't belong to any room).
+
+These masks are then used to determine the bounding boxes corresponding to each room using a build-in function from torchvision, including an except statement to catch potential entries in the original dataset that might have no rooms labeled at all:
+
+```python
+    def get_boxes(self, masks, item):
+        try:
+            boxes = torchvision.ops.masks_to_boxes(masks)
+        except:
+            print(item)
+        return boxes
+```
+
+Finally the class labels are irrelevant for the scope of this project (but could be interesting in the future to distinguish between living rooms and kitchens for example). Therefore they are all set to '1':
+
+```python
+    def get_labels(self, sample):
+        num_labels = int(np.max(sample['room_map']))
+        labels = torch.ones(num_labels).type(torch.int64)
+        return labels
+```
+
+
+
 
 ## Input 
 [Need more text about the input for trained Mask R-CNN]

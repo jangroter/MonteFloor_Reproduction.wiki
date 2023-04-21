@@ -36,6 +36,7 @@ The output, in short, is an implementation capable of polygonizing the Mask R-CN
 2. Using accessible Python libraries
 
 ## Training of the Mask R-CNN network
+### Loading the Mask R-CNN network
 To train the Mask R-CNN network the openly available implementation of Mask R-CNN of pytorch is used. This model is loaded in train mode using the following code:
 
 ```python
@@ -49,6 +50,7 @@ model.to(device)
 optimizer = torch.optim.AdamW(params=model.parameters(), lr=1e-5)
 model.train()
 ```
+### Preprocessing the required input, adapting the data-set class
 To train the model it requires an input image (which can be any size) and a corresponding target. This target is a 3-tuple consisting of the corresponding mask, bounding-box and class. The original dataset of MonteFloor (obtained from the [HEAT repository](https://github.com/woodfrog/heat)) contains the rooms as a class vector with different integers for the pixels corresponding to a specific room. Therefore some functionality is added to the dataset class to generate binary masks, bounding-boxes and classes for the target values. The masks are generated using:
 
 ```python
@@ -85,8 +87,30 @@ Finally the class labels are irrelevant for the scope of this project (but could
         labels = torch.ones(num_labels).type(torch.int64)
         return labels
 ```
+All of these functionalities are build into the data-set class in MF_loader.py
 
+### Generating the custom dataloader
+The next step is to create a dataloader that can be used by the training loop to sample batches from the corresponding dataset. This dataloader is primarily based on the dataloader provided in the HEAT repository, which they used to evaluate their method on the same dataset as MonteFloor. This dataloader is contained in the MFLoader class in MFLoader.py and uses the Dataloader class from pytorch. This Dataloader requires a collate_fn() function that specifies how individual samples should be collated/combined into a batch during sampling. As we have changed the underlying datastructure of the dataset, this means that we also have to change the collate_fn function in the dataloader:
 
+```python
+    def collate_fn(self, samples):
+        images = []
+        targets = []
+        
+        for sample in samples:
+            images.append(torch.tensor(sample[0], dtype=torch.float32).view(1,256,256))
+            targets.append({
+                'boxes': torch.tensor(sample[1]['boxes'], dtype=torch.float32),
+                'labels': torch.tensor(sample[1]['labels'], dtype=torch.int64),
+                'masks': torch.tensor(sample[1]['masks'], dtype=torch.uint8),
+            })
+        
+        return images, targets
+```
+What this does is generate two lists, one for the inputs and one for the target outputs and goes through the samples to separate input from output and convert them to the correct type. In this case images is a list of input images and targets is a list of dicts containing the masks, bounding-boxes and labels per input. With this implemented we can start training the model.
+
+### Training the model:
+ 
 
 
 ## Input 

@@ -124,3 +124,4 @@ Another conclusion to be made is that generalizability is difficult to obtain wi
 
 The recommendations are therefore twofold - the domain of Machine Learning and AI needs continued development to achieve higher generalizability - in the case of Montefloor, the foundation is very strong and continues to be improved upon in terms of this metric. The second recommendation is to keep data and code accessible for future researchers: while the group is aware that certain data needs to be closed for commercial purposes, research needs to remain open so that comparisons can be made easily, checks can be performed quickly and progress continues in the right direction.
 
+![WhatsApp Image 2023-04-20 at 15 45 20](https://user-images.githubusercontent.com/109762897/233638460-67bb0b56-b613-4718-9e79-0c562efb7594.jpg)

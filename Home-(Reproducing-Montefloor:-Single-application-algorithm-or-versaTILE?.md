@@ -154,10 +154,10 @@ As mentioned, the extent of the reproduction is limited to the Mask R-CNN retrai
 Now, it is worth looking at an example of how the input-to-output chain looks.
 An example from the input database looks as follows:
 [insert 3D point cloud]
-Let us loot at an example output of this reproducibility project. Taking the density map seen below in Figure [x], the corresponding output of the trained Mask R-CNN is seen to its right.
+Let us look at an example output of this reproducibility project. Taking the density map seen below in Figure [x], the corresponding output of the trained Mask R-CNN is seen to its right.
 
 ***
-![room1andmask](https://user-images.githubusercontent.com/47716241/233646677-f6491c4e-689b-4bee-a6c6-4ba256804ddc.png)
+![results](https://user-images.githubusercontent.com/47716241/233648753-769cb721-1be6-4b49-8bf0-05e644a74ed5.png)
 ***
 
 The polygonized result is seen in ...

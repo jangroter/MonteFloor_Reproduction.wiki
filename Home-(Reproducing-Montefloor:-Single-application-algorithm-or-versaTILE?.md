@@ -110,11 +110,43 @@ The next step is to create a dataloader that can be used by the training loop to
 What this does is generate two lists, one for the inputs and one for the target outputs and goes through the samples to separate input from output and convert them to the correct type. In this case images is a list of input images and targets is a list of dicts containing the masks, bounding-boxes and labels per input. With this implemented we can start training the model.
 
 ### Training the model:
- 
+To keep track of the losses during training we define a function for the exponentially weighted moving average (EWMA) this allows of to monitor the progress of the loss with less noise and without requiring all losses to be stored:
 
+```python
+def ewma(prev,curr,beta=0.9):
+   return beta*prev + (1-beta)*curr
+```
 
-## Input 
-[Need more text about the input for trained Mask R-CNN]
+Now it is time for the actual training loop, remember that we already loaded the model in training mode, so we can just loop through the data set for 50 epochs with a batch size of 1 (as is done in the original paper):
+
+```python
+i = -1
+for epoch in range(n_epochs):
+   for images, targets in dataloader:
+      # Forward pass
+      loss_dict = model(images, targets)
+      losses = sum(loss for loss in loss_dict.values())
+      
+      # Backward pass
+      optimizer.zero_grad()
+      losses.backward()
+      optimizer.step()
+
+      if i == -1:
+         # no bias correction is implemented, instead EWMA is initialized with a previous value equal to the current value
+         loss = ewma(losses.item(),losses.item()) 
+      else:
+         loss = ewma(loss,losses.item())
+      
+      if i % 50 == 0:
+         print(f'{100*i/3000.}% of epoch {epoch+1}/{n_epochs} completed, loss: {loss}')
+         torch.save(model.state_dict(), 'weights_maskrcnnV2')
+      
+      i += 1
+```
+The entire training script can be seen in the trainer.py file on the [github](https://github.com/jangroter/MonteFloor_Reproduction).
+After the 50 epochs is done you should now have a fully trained Mask R-CNN network capable of reproducing the results shown in this blog!
+
 
 # Results of Reproduction
 As mentioned, the extent of the reproduction is limited to the Mask R-CNN retraining for room segmentation, and the polygonization of resulting segments.

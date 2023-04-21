@@ -6,6 +6,7 @@
 * conclusion: write more about making code friendly to reproduce? Training times? Any more themes/items to add?
 * adding more illustrations?
 
+
 ***
 Welcome to the MonteFloor_Reproduction wiki!
 This wiki/blogpost will cover why the reproduction project was done, how the reproducibility was achieved, and will cover some important outputs and insights.
@@ -156,7 +157,7 @@ An example from the input database looks as follows:
 Let us loot at an example output of this reproducibility project. Taking the density map seen below in Figure [x], the corresponding output of the trained Mask R-CNN is seen to its right.
 
 ***
-![room1andmask](https://user-images.githubusercontent.com/36501119/232065610-cb7c4c76-62e4-4740-ae31-8aa4af296f04.png)
+![room1andmask](https://user-images.githubusercontent.com/47716241/233646677-f6491c4e-689b-4bee-a6c6-4ba256804ddc.png)
 ***
 
 The polygonized result is seen in ...

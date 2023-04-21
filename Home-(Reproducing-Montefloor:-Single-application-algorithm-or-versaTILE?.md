@@ -145,7 +145,7 @@ for epoch in range(n_epochs):
       i += 1
 ```
 The entire training script can be seen in the trainer.py file on the [github](https://github.com/jangroter/MonteFloor_Reproduction).
-After the 50 epochs is done you should now have a fully trained Mask R-CNN network capable of reproducing the results shown in this blog!
+After the 50 epochs are done you should now have a fully trained Mask R-CNN network capable of reproducing the results shown in this blog!
 
 
 # Results of Reproduction

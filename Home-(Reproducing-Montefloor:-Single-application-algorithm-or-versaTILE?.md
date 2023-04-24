@@ -148,6 +148,9 @@ for epoch in range(n_epochs):
 The entire training script can be seen in the trainer.py file on the [github](https://github.com/jangroter/MonteFloor_Reproduction).
 After the 50 epochs are done you should now have a fully trained Mask R-CNN network capable of reproducing the results shown in this blog!
 
+## Polygonization Methodology
+The bounds of the segmented room objects can also be represented as a set of coordinates - this is the polygonization step. 
+To begin, 
 
 # Results of Reproduction
 As mentioned, the extent of the reproduction is limited to the Mask R-CNN retraining for room segmentation, and the polygonization of resulting segments.

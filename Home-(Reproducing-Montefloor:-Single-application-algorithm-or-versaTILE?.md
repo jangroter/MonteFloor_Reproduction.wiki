@@ -256,7 +256,7 @@ Mask R-CNN's output (pictured right) also shows a large density increase where o
 ![failure](https://user-images.githubusercontent.com/36501119/233933094-5ffc280d-1a54-42bd-9071-5f84e67ad84d.png)
 ***
 
-This is a suboptimal result - the polygonized room segments are completely wrong, and cannot be salvaged by varying polygonization settings. 
+This is a suboptimal result - some of the room segments have not been segmented correctly and are not salvageable. As seen in the image, there is some noise in the density map due to objects being present in the photo, and the room being displayed at an angle. 
 Understandably, this occurs because Mask R-CNN was trained on empty room density maps, and this is already a flattened image. If a proper 3D map were provided, then the issue would be mitigated. In addition, such items can be filtered if the _connected points in the vertical direction do not exceed a certain height_.
 
 # Difficulties experienced during the reproduction of Montefloor

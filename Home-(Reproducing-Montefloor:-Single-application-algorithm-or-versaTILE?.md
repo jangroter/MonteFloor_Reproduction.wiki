@@ -151,56 +151,65 @@ After the 50 epochs are done you should now have a fully trained Mask R-CNN netw
 ## Polygonization Methodology
 The bounds of the segmented room objects can also be represented as a set of coordinates - this is the polygonization step. 
 To begin, the relevant functions are imported, and the output of trained Mask R-CNN (from the `output_generator.py` file) is opened as follows:
-`import numpy as np`
-`import matplotlib.pyplot as plt`
-`import rdp`
-`import pickle`
-`import cv2`
-`with open("out.pkl", "rb") as file:`
-    `input = pickle.load(file)`
+```python
+import numpy as np
+import matplotlib.pyplot as plt
+import rdp
+import pickle
+import cv2
+
+with open("out.pkl", "rb") as file:
+    input = pickle.load(file)
+```
 where `input` refers to the room segment masks output.
 
 Following this, the room segments are looped through and made into `numpy` arrays as follows:
+
 `for i in room_segments:`
         `output_mask = (`
             `input[0]["masks"][i, 0].detach().numpy()`
         `)  # make the masks into numpy arrays`
 
 Then, the masks are binarized in order to find their contours. `OpenCV`'s `findContours` function is used on the binary masks for this, and then the contour containing the maximum is extracted for further use. 
-        `output_mask[(output_mask <= 1) & (output_mask > 0.4)] = 1  # binarize`
-        `# output_mask[(output_mask != 1)] = 0  # all other vals to zero`
-        `binary_mask = (output_mask).astype(np.uint8)  #`
-        `contours, _ = cv2.findContours(`
-            `binary_mask, cv2.RETR_EXTERNAL, cv2.CHAIN_APPROX_SIMPLE`
-        `)  # use OpenCV to find contours`
-        `top_contour = max(contours, key=cv2.contourArea)`
-        `point_list = [`
-            `tuple(point[0]) for point in top_contour`
-        `]  # just pick the outermoust contour of max values`
-
+```python
+        output_mask[(output_mask <= 1) & (output_mask > 0.4)] = 1  # binarize
+        # output_mask[(output_mask != 1)] = 0  # all other vals to zero
+        binary_mask = (output_mask).astype(np.uint8)  #
+        contours, _ = cv2.findContours(
+            binary_mask, cv2.RETR_EXTERNAL, cv2.CHAIN_APPROX_SIMPLE
+        )  # use OpenCV to find contours
+        top_contour = max(contours, key=cv2.contourArea)
+        point_list = [`
+            tuple(point[0]) for point in top_contour
+        ]  # just pick the outermoust contour of max values
+```
 These are visualized as follows:
 image here
+
 Following from this, as seen in the `MonteFloor` paper, the Ramer-Douglas-Peucker algorithm is used to reduce the number of points in the bounding polygon and thus simplify it:
-        `point_list_rdp = list(`
-            `rdp.rdp(point_list, epsilon=2)`
-        `)  # Use Ramer-Douglas-Peucker algorithm to simplify the polygon. Epsilon value determines degree of simplification.`
-        `point_list.append(point_list[0])`
-        `point_list_rdp.append(point_list_rdp[0])`
+```python
+        point_list_rdp = list(
+            rdp.rdp(point_list, epsilon=2)
+        )  # Use Ramer-Douglas-Peucker algorithm to simplify the polygon. Epsilon value determines degree of simplification.
+        point_list.append(point_list[0])
+        point_list_rdp.append(point_list_rdp[0])
+```
+Finally, the resulting room polygons can be plotted over the room masks:
+```python
+        # PLOT
+        plottable_base = list(zip(*point_list))  # base polygon from cv2 contour
+        plottable_rdp = list(zip(*point_list_rdp))
 
-Finally, the results of this
-        `# PLOT`
-        `plottable_base = list(zip(*point_list))  # base polygon from cv2 contour`
-        `plottable_rdp = list(zip(*point_list_rdp))`
+        plt.plot(plottable_rdp[0], plottable_rdp[1])
+        plt.scatter(plottable_rdp[0], plottable_rdp[1])
+        masks = np.zeros_like(input[0]["masks"][0].view(256, 256).detach().numpy())
 
-        `plt.plot(plottable_rdp[0], plottable_rdp[1])`
-        `plt.scatter(plottable_rdp[0], plottable_rdp[1])`
-        `masks = np.zeros_like(input[0]["masks"][0].view(256, 256).detach().numpy())`
-
-        `for i in range(len(input[0]["labels"])):`
-            `if input[0]["scores"][i] > 0.9:`
-                `masks += input[0]["masks"][i].view(256, 256).detach().numpy()`
-`plt.imshow(masks)`
-`plt.show()`
+        for i in range(len(input[0]["labels"])):
+            if input[0]["scores"][i] > 0.9:
+                masks += input[0]["masks"][i].view(256, 256).detach().numpy()
+plt.imshow(masks)
+plt.show()
+```
 
 # Results of Reproduction
 As mentioned, the extent of the reproduction is limited to the Mask R-CNN retraining for room segmentation, and the polygonization of resulting segments.

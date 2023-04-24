@@ -229,7 +229,7 @@ The final trained model is capable of generating successful floorplans on a wide
 The polygonized result is seen in the figure below:
 
 ***
-![room_poly](https://user-images.githubusercontent.com/36501119/232068572-33faaebc-5dd5-4106-9575-c2224c0af1e4.png)
+![rooms_better](https://user-images.githubusercontent.com/36501119/233931076-718e6483-85e3-4d43-ae18-9e9c94715a71.png)
 ***
 
 

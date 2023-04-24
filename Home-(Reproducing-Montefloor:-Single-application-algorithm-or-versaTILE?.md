@@ -164,11 +164,12 @@ with open("out.pkl", "rb") as file:
 where `input` refers to the room segment masks output.
 
 Following this, the room segments are looped through and made into `numpy` arrays as follows:
-
-`for i in room_segments:`
-        `output_mask = (`
-            `input[0]["masks"][i, 0].detach().numpy()`
-        `)  # make the masks into numpy arrays`
+```python
+for i in room_segments:
+        output_mask = (
+            input[0]["masks"][i, 0].detach().numpy()
+        )  # make the masks into numpy arrays
+```
 
 Then, the masks are binarized in order to find their contours. `OpenCV`'s `findContours` function is used on the binary masks for this, and then the contour containing the maximum is extracted for further use. 
 ```python

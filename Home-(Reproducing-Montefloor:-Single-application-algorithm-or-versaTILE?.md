@@ -250,10 +250,10 @@ The approach has difficulty generalizing for non-empty rooms that are not viewed
 ***
 
 As can be seen, the room is not empty, and is presented at an angle.
-Mask R-CNN's output (pictured right) also shows a large density increase where objects are present. Finally, the polygonzed input is seen in []
+Mask R-CNN's output (pictured right) also shows a large density increase where objects are present. The polygonized output is seen below:
 
 ***
-![house_poly](https://user-images.githubusercontent.com/36501119/232057952-9f32bdde-5be0-463b-85df-3ddc37027254.png)
+![failure](https://user-images.githubusercontent.com/36501119/233933094-5ffc280d-1a54-42bd-9071-5f84e67ad84d.png)
 ***
 
 This is a suboptimal result - the polygonized room segments are completely wrong, and cannot be salvaged by varying polygonization settings. 

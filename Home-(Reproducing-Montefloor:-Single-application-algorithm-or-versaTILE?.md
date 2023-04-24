@@ -150,7 +150,57 @@ After the 50 epochs are done you should now have a fully trained Mask R-CNN netw
 
 ## Polygonization Methodology
 The bounds of the segmented room objects can also be represented as a set of coordinates - this is the polygonization step. 
-To begin, 
+To begin, the relevant functions are imported, and the output of trained Mask R-CNN (from the `output_generator.py` file) is opened as follows:
+`import numpy as np`
+`import matplotlib.pyplot as plt`
+`import rdp`
+`import pickle`
+`import cv2`
+`with open("out.pkl", "rb") as file:`
+    `input = pickle.load(file)`
+where `input` refers to the room segment masks output.
+
+Following this, the room segments are looped through and made into `numpy` arrays as follows:
+`for i in room_segments:`
+        `output_mask = (`
+            `input[0]["masks"][i, 0].detach().numpy()`
+        `)  # make the masks into numpy arrays`
+
+Then, the masks are binarized in order to find their contours. `OpenCV`'s `findContours` function is used on the binary masks for this, and then the contour containing the maximum is extracted for further use. 
+        `output_mask[(output_mask <= 1) & (output_mask > 0.4)] = 1  # binarize`
+        `# output_mask[(output_mask != 1)] = 0  # all other vals to zero`
+        `binary_mask = (output_mask).astype(np.uint8)  #`
+        `contours, _ = cv2.findContours(`
+            `binary_mask, cv2.RETR_EXTERNAL, cv2.CHAIN_APPROX_SIMPLE`
+        `)  # use OpenCV to find contours`
+        `top_contour = max(contours, key=cv2.contourArea)`
+        `point_list = [`
+            `tuple(point[0]) for point in top_contour`
+        `]  # just pick the outermoust contour of max values`
+
+These are visualized as follows:
+image here
+Following from this, as seen in the `MonteFloor` paper, the Ramer-Douglas-Peucker algorithm is used to reduce the number of points in the bounding polygon and thus simplify it:
+        `point_list_rdp = list(`
+            `rdp.rdp(point_list, epsilon=2)`
+        `)  # Use Ramer-Douglas-Peucker algorithm to simplify the polygon. Epsilon value determines degree of simplification.`
+        `point_list.append(point_list[0])`
+        `point_list_rdp.append(point_list_rdp[0])`
+
+Finally, the results of this
+        `# PLOT`
+        `plottable_base = list(zip(*point_list))  # base polygon from cv2 contour`
+        `plottable_rdp = list(zip(*point_list_rdp))`
+
+        `plt.plot(plottable_rdp[0], plottable_rdp[1])`
+        `plt.scatter(plottable_rdp[0], plottable_rdp[1])`
+        `masks = np.zeros_like(input[0]["masks"][0].view(256, 256).detach().numpy())`
+
+        `for i in range(len(input[0]["labels"])):`
+            `if input[0]["scores"][i] > 0.9:`
+                `masks += input[0]["masks"][i].view(256, 256).detach().numpy()`
+`plt.imshow(masks)`
+`plt.show()`
 
 # Results of Reproduction
 As mentioned, the extent of the reproduction is limited to the Mask R-CNN retraining for room segmentation, and the polygonization of resulting segments.
@@ -166,32 +216,17 @@ The final trained model is capable of generating successful floorplans on a wide
 ![results](https://user-images.githubusercontent.com/47716241/233648753-769cb721-1be6-4b49-8bf0-05e644a74ed5.png)
 ***
 
-The polygonized result is seen in ...
+The polygonized result is seen in the figure below:
 
 ***
 ![room_poly](https://user-images.githubusercontent.com/36501119/232068572-33faaebc-5dd5-4106-9575-c2224c0af1e4.png)
 ***
 
 
-This is fed into Mask R-CNN, which gives [n] rooms in total, and the segmentation looks as follows:
-[segmented image from mask r-cnn]
-It is important to get a closer look at the output of this model, which is seen in Figure n:
-[zoomed in masks]
-
-These masks seen above do not yet give the precise geometry of the expected rooms, since they are groups of points. 
-These are scalar values, and need to be binarized first to be either room or not room, for further polygonization. This is done by simply setting all points with values above 0.5 to 1, and only using these.
-The following step is to take this binary mask and first finds contours using OpenCV's `cv2.FindContours` function. The maximum value of these contours is then taken as the boundary of the room, which is then just a set of tuples that describes the room's geometry. Finally, the contours can be simplified using the Ramer-Douglas-Peucker (RDP) algorithm [cite], to reduce the number of points. The resulting output is seen as follows:
-[polygonized room]
-and compared to the RDP result
-[polygonized with RDP]
-
 # Generalizability to other datasets
 Now, it is important to investigate to what extent this model will generalize to other datasets.
 Therefore we used the RPLAN dataset from [W. Wu et al., [Data-driven interior plan generation for residential buildings](https://dl.acm.org/doi/abs/10.1145/3355089.3356556)]. They generate floorplans through an encoder-decoder network.
 The format of the dataset uses the 4 png channels to indicate exterior walls, room types, distinct rooms and area which must be preprocessed into a flat png in order to fit the MaskRCNN input format.
-
-
-
 
 
 # Limitations and weaknesses
@@ -225,7 +260,7 @@ Mask R-CNN is a state-of-the art model for instance segmentation in images. Thus
 The first difficulty arises when attempting to train the model. The issue is with obtaining the dataset, for which intervention from the project authors was needed. 
 [needs more in this section]
 
-## Difficulties with Polygnization
+## Difficulties with Polygonization
 Polygonization itself is simple to do with a clear output. However, it was quickly seen that there existed no set of optimal parameters (or method) with which to perform it. First, the segmented output from Mask R-CNN is not perfectly rectangular nor uniform in value across the image - for this reason, setting a lower bound for what is considered 'floor' becomes difficult. Next, the Ramer-Douglas-Peucker algorithm is used to simplify the resulting polygon - that is, reduce the number of vertices. This process relies on an `epsilon` value, which also needed to be tuned for. This again was dependent on the original polygon and Mask R-CNN output, for which reason it was difficult to set. 
 
 

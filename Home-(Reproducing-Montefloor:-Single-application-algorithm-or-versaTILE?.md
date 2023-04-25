@@ -238,8 +238,11 @@ _Figure 4: Polygon results after Ramer-Douglas-Peucker algorithm_
 
 # Generalizability to other datasets
 Now, it is important to investigate to what extent this model will generalize to other datasets.
-Therefore we used the RPLAN dataset from [W. Wu et al., [Data-driven interior plan generation for residential buildings](https://dl.acm.org/doi/abs/10.1145/3355089.3356556)]. They generate floorplans through an encoder-decoder network.
-The format of the dataset uses the 4 png channels to indicate exterior walls, room types, distinct rooms and area which must be pre-processed into a flat png in order to fit the Mask R-CNN input format.
+Therefore we used the RPLAN dataset from [W. Wu et al., [Data-driven interior plan generation for residential buildings](https://dl.acm.org/doi/abs/10.1145/3355089.3356556)]. They generate floorplans through an encoder-decoder network and created a dataset of potential floorplans of more than 80,000 datapoints.
+The dataset format makes use of the 4 png channels to indicate exterior walls, room types, distinct rooms and area which must be pre-processed into a flat png in order to fit the Mask R-CNN input format.
+Figure 5 shows the original flattened image in the top middle with two processed, coloured versions to either side. Below each coloured version the black and white (and inverse) input to our Mask R-CNN is displayed with their respective output.
+
+The figure clearly shows that pre-processing input to match our training data produces the best results while at the same time inversing the black and white values seem to clearly affect the performance.
 ***
 ![Comparison](https://user-images.githubusercontent.com/5969061/234367206-202f6e62-49ba-4380-bcb7-65e88aa658eb.png)
 _Figure 5: RPLAN pre-processing impact on mask performance_

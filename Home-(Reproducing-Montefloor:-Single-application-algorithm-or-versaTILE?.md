@@ -217,6 +217,7 @@ As mentioned, the extent of the reproduction is limited to the Mask R-CNN retrai
 Before we dive into the results of the final trained model, lets first take a look at the evolution of the output during training. This already shows that even within a single epoch there is a lot of progress made on the quality of the outputs:
 ***
 <img width="500" alt="Screenshot 2023-04-21 at 15 37 02" src="https://user-images.githubusercontent.com/47716241/233650359-0387f912-e3d9-4a3e-b06b-43deae4fbdbe.png">
+_Figure 2: Mask R-CNN output over training time_
 
 ***
 
@@ -224,21 +225,24 @@ The final trained model is capable of generating successful floorplans on a wide
 
 ***
 ![results](https://user-images.githubusercontent.com/47716241/233648753-769cb721-1be6-4b49-8bf0-05e644a74ed5.png)
+_Figure 3: Our trained Mask R-CNN output from several floor density maps_
 ***
 
 The polygonized result is seen in the figure below:
 
 ***
 ![rooms](https://user-images.githubusercontent.com/36501119/234370591-ef822614-e2d0-49a9-a11a-1fdfd38b074c.png)
+_Figure 4: Polygon results after Ramer-Douglas-Peucker algorithm_
 ***
 
 
 # Generalizability to other datasets
 Now, it is important to investigate to what extent this model will generalize to other datasets.
 Therefore we used the RPLAN dataset from [W. Wu et al., [Data-driven interior plan generation for residential buildings](https://dl.acm.org/doi/abs/10.1145/3355089.3356556)]. They generate floorplans through an encoder-decoder network.
-The format of the dataset uses the 4 png channels to indicate exterior walls, room types, distinct rooms and area which must be preprocessed into a flat png in order to fit the MaskRCNN input format.
+The format of the dataset uses the 4 png channels to indicate exterior walls, room types, distinct rooms and area which must be pre-processed into a flat png in order to fit the Mask R-CNN input format.
 ***
 ![Comparison](https://user-images.githubusercontent.com/5969061/234367206-202f6e62-49ba-4380-bcb7-65e88aa658eb.png)
+_Figure 5: RPLAN pre-processing impact on mask performance_
 ***
 
 # Limitations and weaknesses

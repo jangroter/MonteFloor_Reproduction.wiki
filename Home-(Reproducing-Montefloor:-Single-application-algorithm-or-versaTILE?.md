@@ -272,12 +272,16 @@ Understandably, this occurs because Mask R-CNN was trained on empty room density
 # Difficulties experienced during the reproduction of Montefloor
 During the reproduction several challenges have been encountered at every separate step when attempting to reproduce or run parts of the original  MonteFloor code. 
 
-Firstly, some versions of the packages used were deprecated or old, thus had to be obtained specifically for this project, which was a major concern for some of the steps. Secondly, the datasets were not easily available on GitHub, as was the case for some of the code. This was given on request by the project authors, thus was again a minor hurdle. [need to add more to this one]
+Firstly, there is no active repository connected to the paper. Due to our timing window for this reproduction project we decided on partially implementing the components ourselves. Our architecture is based on descriptions from the paper and thus led us to a Mask R-CNN and a polygonization step.
+Secondly, the datasets were not easily available on GitHub, as was the case for some of the code. This was given on request by the project authors, thus was again a minor hurdle. 
+Thirdly, although the author graciously provided us with code, weights and data they noted the state of the repository was still messy. We got the code partially running, but due to time constraints did not fully run the MonteFloor stack. 
+[need to add more to this one]
 Issues and difficulties specific to the blocks reproduced will now be discussed.
 
 ## Difficulties with Mask R-CNN
 Mask R-CNN is a state-of-the art model for instance segmentation in images. Thus, it is used in MonteFloor (and several other floor plan reconstruction projects) as a pre-processing step for the input data.
-The first difficulty arises when attempting to train the model. The issue is with obtaining the dataset, for which intervention from the project authors was needed. 
+The first difficulty arises when attempting to train the model. Obtaining the dataset, which originally consists of terabytes of RGB-D point clouds that need to be processed into flattened density maps, proved difficult. Luckily the pre-processed MonteFloor dataset was retrieved through the HEAT repository which alleviated us from that immense task. 
+[Training: how many hours?]
 [needs more in this section]
 
 ## Difficulties with Polygonization

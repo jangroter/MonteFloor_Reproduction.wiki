@@ -237,10 +237,13 @@ The polygonized result is seen in the figure below:
 Now, it is important to investigate to what extent this model will generalize to other datasets.
 Therefore we used the RPLAN dataset from [W. Wu et al., [Data-driven interior plan generation for residential buildings](https://dl.acm.org/doi/abs/10.1145/3355089.3356556)]. They generate floorplans through an encoder-decoder network.
 The format of the dataset uses the 4 png channels to indicate exterior walls, room types, distinct rooms and area which must be preprocessed into a flat png in order to fit the MaskRCNN input format.
-
+***
+![Comparison](https://user-images.githubusercontent.com/5969061/234367206-202f6e62-49ba-4380-bcb7-65e88aa658eb.png)
+***
 
 # Limitations and weaknesses
 The approach used up to the Monte Carlo Tree Search step is robust, and trained correctly, the combination of polygonization and Mask R-CNN and polygonization of room boundaries yields promising results. The approach, like any other, presents weaknesses, which shall be discussed below.
+
 
 ## Generalizability for non-empty isometric view rooms
 The approach has difficulty generalizing for non-empty rooms that are not viewed directly from above. For example, take the following image:

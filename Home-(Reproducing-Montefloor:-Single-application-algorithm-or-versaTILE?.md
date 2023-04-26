@@ -281,6 +281,7 @@ Issues and difficulties specific to the blocks reproduced will now be discussed.
 ## Difficulties with Mask R-CNN
 Mask R-CNN is a state-of-the art model for instance segmentation in images. Thus, it is used in MonteFloor (and several other floor plan reconstruction projects) as a pre-processing step for the input data.
 The first difficulty arises when attempting to train the model. Obtaining the dataset, which originally consists of terabytes of RGB-D point clouds that need to be processed into flattened density maps, proved difficult. Luckily the pre-processed MonteFloor dataset was retrieved through the HEAT repository which alleviated us from that immense task. 
+Training the 50 epochs took 7 days on a 2022 MacBook Air.
 [Training: how many hours?]
 [needs more in this section]
 

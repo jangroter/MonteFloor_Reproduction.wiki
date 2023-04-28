@@ -207,7 +207,7 @@ As mentioned, the extent of the reproduction is limited to the Mask R-CNN retrai
 Before we dive into the results of the final trained model, lets first take a look at the evolution of the output during training. This already shows that even within a single epoch there is a lot of progress made on the quality of the outputs:
 ***
 <img width="500" alt="Screenshot 2023-04-21 at 15 37 02" src="https://user-images.githubusercontent.com/47716241/233650359-0387f912-e3d9-4a3e-b06b-43deae4fbdbe.png">
-_Figure 2: Mask R-CNN output over training time_
+*Figure 2: Mask R-CNN output over training time*
 
 ***
 
@@ -228,11 +228,11 @@ _Figure 4: Polygon results after Ramer-Douglas-Peucker algorithm_
 
 # Generalizability to other datasets
 Now, it is important to investigate to what extent this model will generalize to other datasets.
-Therefore we used the RPLAN dataset from [W. Wu et al., [Data-driven interior plan generation for residential buildings](https://dl.acm.org/doi/abs/10.1145/3355089.3356556)]. They generate floorplans through an encoder-decoder network and created a dataset of potential floorplans of more than 80,000 datapoints.
+Therefore we first used the RPLAN dataset from [W. Wu et al., [Data-driven interior plan generation for residential buildings](https://dl.acm.org/doi/abs/10.1145/3355089.3356556)]. They generate floorplans through an encoder-decoder network and created a dataset of potential floorplans of more than 80,000 datapoints.
 The dataset format makes use of the 4 png channels to indicate exterior walls, room types, distinct rooms and area which must be pre-processed into a flat png in order to fit the Mask R-CNN input format.
 Figure 5 shows the original flattened image in the top middle with two processed, coloured versions to either side. Below each coloured version the black and white (and inverse) input to our Mask R-CNN is displayed with their respective output.
 
-The figure clearly shows that pre-processing input to match our training data produces the best results while at the same time inversing the black and white values seem to clearly affect the performance.
+The figure clearly shows that pre-processing input to match our training data produces the best results, showcasing that floorplan data can be readily used as input in MonteFloor. Furthermore, specifically inversing the black and white values seem to clearly affect the performance although the extend of this parameter is not fully researched.  
 ***
 ![Comparison](https://user-images.githubusercontent.com/5969061/234367206-202f6e62-49ba-4380-bcb7-65e88aa658eb.png)
 _Figure 5: RPLAN pre-processing impact on mask performance_
@@ -247,6 +247,7 @@ The approach has difficulty generalizing for non-empty rooms that are not viewed
 
 ***
 ![house](https://user-images.githubusercontent.com/36501119/232055922-31036115-0902-49a8-b7c3-d9d4292cce10.png)
+_Figure 6: Masking alternate scenes_
 ***
 
 As can be seen, the room is not empty, and is presented at an angle.
@@ -254,6 +255,7 @@ Mask R-CNN's output (pictured right) also shows a large density increase where o
 
 ***
 ![failure](https://user-images.githubusercontent.com/36501119/233933094-5ffc280d-1a54-42bd-9071-5f84e67ad84d.png)
+_Figure 7: Polygonization over alternate scenes_
 ***
 
 This is a suboptimal result - some of the room segments have not been segmented correctly and are not salvageable. As seen in the image, there is some noise in the density map due to objects being present in the photo, and the room being displayed at an angle. 

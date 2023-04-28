@@ -51,7 +51,7 @@ model.to(device)
 optimizer = torch.optim.AdamW(params=model.parameters(), lr=1e-5)
 model.train()
 ```
-### Preprocessing the required input, adapting the data-set class
+### Pre-processing the required input, adapting the data-set class
 To train the model it requires an input image (which can be any size) and a corresponding target. This target is a 3-tuple consisting of the corresponding mask, bounding-box and class. The original dataset of MonteFloor (obtained from the [HEAT repository](https://github.com/woodfrog/heat)) contains the rooms as a class vector with different integers for the pixels corresponding to a specific room. Therefore some functionality is added to the dataset class to generate binary masks, bounding-boxes and classes for the target values. The masks are generated using:
 
 ```python

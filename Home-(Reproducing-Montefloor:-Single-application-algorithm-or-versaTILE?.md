@@ -267,23 +267,20 @@ Mask R-CNN's output (pictured right) also shows a large density increase where o
 ***
 
 This is a suboptimal result - some of the room segments have not been segmented correctly and are not salvageable. As seen in the image, there is some noise in the density map due to objects being present in the photo, and the room being displayed at an angle. 
-Understandably, this occurs because Mask R-CNN was trained on empty room density maps, and this is already a flattened image. If a proper 3D map were provided, then the issue would be mitigated. In addition, such items can be filtered if the _connected points in the vertical direction do not exceed a certain height_.
+Understandably, this occurs because Mask R-CNN was trained on empty room density maps, and this is already a flattened image. If a proper 3D map were provided, then the issue would be mitigated by flattening to a density map similar to the original pre-processing step. In addition, such items can be filtered if the _connected points in the vertical direction do not exceed a certain height_.
 
 # Difficulties experienced during the reproduction of Montefloor
 During the reproduction several challenges have been encountered at every separate step when attempting to reproduce or run parts of the original  MonteFloor code. 
 
-Firstly, there is no active repository connected to the paper. Due to our timing window for this reproduction project we decided on partially implementing the components ourselves. Our architecture is based on descriptions from the paper and thus led us to a Mask R-CNN and a polygonization step.
-Secondly, the datasets were not easily available on GitHub, as was the case for some of the code. This was given on request by the project authors, thus was again a minor hurdle. 
-Thirdly, although the author graciously provided us with code, weights and data they noted the state of the repository was still messy. We got the code partially running, but due to time constraints did not fully run the MonteFloor stack. 
-[need to add more to this one]
-Issues and difficulties specific to the blocks reproduced will now be discussed.
+Firstly, there is no active repository connected to the paper. Due to our timing window for this reproduction project we decided on partially implementing the components ourselves. Our architecture is based on descriptions from the paper and thus led us to a Mask R-CNN and a polygonization step.   
+Secondly, the datasets were not easily available on GitHub, as was the case for some of the code. This was given on request by the project authors, thus was again a minor hurdle.   
+Thirdly, although the author graciously provided us with code, weights and data they noted the state of the repository was still messy. We got the code partially running, but due to time constraints did not fully run the MonteFloor stack.  
+Issues and difficulties specific to the elements of the architecture that we reproduced will now be discussed.
 
 ## Difficulties with Mask R-CNN
 Mask R-CNN is a state-of-the art model for instance segmentation in images. Thus, it is used in MonteFloor (and several other floor plan reconstruction projects) as a pre-processing step for the input data.
-The first difficulty arises when attempting to train the model. Obtaining the dataset, which originally consists of terabytes of RGB-D point clouds that need to be processed into flattened density maps, proved difficult. Luckily the pre-processed MonteFloor dataset was retrieved through the HEAT repository which alleviated us from that immense task. 
-Training the 50 epochs took 7 days on a 2022 MacBook Air.
-[Training: how many hours?]
-[needs more in this section]
+The first difficulty arises when attempting to train the model. Obtaining the dataset proved difficult as it originally consists of terabytes of RGB-D point clouds that need to be processed into flattened density maps. Luckily the pre-processed MonteFloor dataset was retrieved through the HEAT repository which alleviated us from that immense task. 
+Another bump in the road was the training procedure; training the 50 epochs took 7 days on a 2022 MacBook Air.
 
 ## Difficulties with Polygonization
 Polygonization itself is simple to do with a clear output. However, it was quickly seen that there existed no set of optimal parameters (or method) with which to perform it. First, the segmented output from Mask R-CNN is not perfectly rectangular nor uniform in value across the image - for this reason, setting a lower bound for what is considered 'floor' becomes difficult. Next, the Ramer-Douglas-Peucker algorithm is used to simplify the resulting polygon - that is, reduce the number of vertices. This process relies on an `epsilon` value, which also needed to be tuned for. This again was dependent on the original polygon and Mask R-CNN output, for which reason it was difficult to set. 

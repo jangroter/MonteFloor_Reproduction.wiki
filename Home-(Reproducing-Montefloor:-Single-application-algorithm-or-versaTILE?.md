@@ -206,7 +206,7 @@ plt.show()
 As mentioned, the extent of the reproduction is limited to the Mask R-CNN retraining for room segmentation, and the polygonization of resulting segments.
 Before we dive into the results of the final trained model, lets first take a look at the evolution of the output during training. This already shows that even within a single epoch there is a lot of progress made on the quality of the outputs:
 ***
-![maskrcnntrain](<img width="500" alt="Screenshot 2023-04-21 at 15 37 02" src="https://user-images.githubusercontent.com/47716241/233650359-0387f912-e3d9-4a3e-b06b-43deae4fbdbe.png">)
+![maskrcnntrain]<img width="500" alt="Screenshot 2023-04-21 at 15 37 02" src="https://user-images.githubusercontent.com/47716241/233650359-0387f912-e3d9-4a3e-b06b-43deae4fbdbe.png">
 
 _Figure 2: Mask R-CNN output over training time_
 ***
@@ -255,6 +255,7 @@ Mask R-CNN's output (pictured right) also shows a large density increase where o
 
 ***
 ![failure](https://user-images.githubusercontent.com/36501119/233933094-5ffc280d-1a54-42bd-9071-5f84e67ad84d.png)
+
 _Figure 7: Polygonization over alternate scenes_
 ***
 

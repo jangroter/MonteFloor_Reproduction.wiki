@@ -12,10 +12,10 @@ Welcome to the MonteFloor_Reproduction wiki!
 This wiki/blogpost will cover why the reproduction project was done, how the reproducibility was achieved, and will cover some important outputs and insights.
 
 # Introduction
-The Machine Learning field is seeing an explosion in interest. Research output within this field is only growing, and while this is a net positive, several concerning trends are also coming about as a result of this rapid growth and development [Z. C. Lipton et al., [Troubling Trends in Machine Learning Scholarship](https://arxiv.org/abs/1807.03341)]. To ensure that ML research is both transparent and reproducible, good practices need to be followed, one of which is reproducibility of results. This blogpost will cover **MonteFloor**, a state-of-the art floor plan reconstruction project, and show how some of its results were reproduced by breaking the project down into simpler blocks.
+The Machine Learning field is seeing an explosion in interest. Research output within this field is only growing, and while this is a net positive, several concerning trends are also coming about as a result of this rapid growth and development [Z. C. Lipton et al., [Troubling Trends in Machine Learning Scholarship](https://arxiv.org/abs/1807.03341)]. To ensure that ML research is both transparent and reproducible, good practices need to be followed, one of which is reproducibility of results. This blogpost will cover [**MonteFloor**](https://arxiv.org/abs/2103.11161), a state-of-the art floor plan reconstruction project, and show how some of its results were reproduced by breaking the project down into simpler blocks.
 
 # Montefloor
-[MonteFloor](https://arxiv.org/abs/2103.11161), as mentioned, is a floor plan reconstruction algorithm. 3D point clouds are used as an input, from which density maps are derived. These are then segmented into room masks by Mask R-CNN [ref], polygonised minimally (using the Ramer-Douglas-Peucker algorithm) to generate room proposals, the optimum of which is found using a Monte Carlo Tree Search algorithm.
+Authored by researchers at TU Graz, [MonteFloor](https://arxiv.org/abs/2103.11161) proposes a floor plan reconstruction algorithm. 3D point clouds are used as an input, from which density maps are derived. These are then segmented into room masks by [Mask R-CNN](https://openaccess.thecvf.com/content_iccv_2017/html/He_Mask_R-CNN_ICCV_2017_paper.html), polygonised minimally (using the [Ramer-Douglas-Peucker algorithm](https://utpjournals.press/doi/10.3138/FM57-6770-U75U-7727)) to generate room proposals, the optimum of which is found using a Monte Carlo Tree Search algorithm.
 
 ***
 ![image](https://user-images.githubusercontent.com/36501119/232041715-3389cad5-1b75-42c0-821d-0a9cc0b4bc08.png)
@@ -33,8 +33,8 @@ This project is done by a group of 4 for the TU Delft Deep Learning course. The 
 # Group Work Methodology and Results
 The group of 4 was split on different blocks of the process.
 The output, in short, is an implementation capable of polygonizing the Mask R-CNN output. While the MCTS was not implemented due to time constraints, the main outputs were that:
-1. Mask R-CNN can indeed be trained on the data supplied by the MonteFloor creators, and performs well on the supplied data
-2. Using accessible Python libraries
+1. Mask R-CNN can indeed be trained on the data supplied by the MonteFloor creators, and performs well on the supplied data and decently on other datasets
+2. Recreating the sub algorithms using accessible Python libraries is feasible
 
 ## Training of the Mask R-CNN network
 ### Loading the Mask R-CNN network

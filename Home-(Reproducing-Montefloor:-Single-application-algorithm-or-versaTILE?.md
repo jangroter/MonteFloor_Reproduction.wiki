@@ -1,13 +1,3 @@
-**Things to consider, add or improve**
-* check introduction if montefloor is properly explained
-* Mask R-CNN explanation
-* training time for Mask R-CNN network/results with various training times
-* generalizability 
-* conclusion: write more about making code friendly to reproduce? Training times? Any more themes/items to add?
-* adding more illustrations?
-
-
-***
 Welcome to the MonteFloor_Reproduction wiki!
 This wiki/blogpost will cover why the reproduction project was done, how the reproducibility was achieved, and will cover some important outputs and insights.
 

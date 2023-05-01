@@ -175,8 +175,6 @@ Then, the masks are binarized in order to find their contours. `OpenCV`'s `findC
             tuple(point[0]) for point in top_contour
         ]  # just pick the outermoust contour of max values
 ```
-These are visualized as follows:
-image here
 
 Following from this, as seen in the `MonteFloor` paper, the Ramer-Douglas-Peucker algorithm is used to reduce the number of points in the bounding polygon and thus simplify it:
 ```python
